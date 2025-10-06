@@ -1,0 +1,16 @@
+.login-card {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #e80707;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.pizza-img {
+  width: 150px;
+  max-height: 200px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+}
