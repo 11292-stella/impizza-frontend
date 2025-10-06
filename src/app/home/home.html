@@ -1,0 +1,32 @@
+<div class="home-wrapper">
+  <div class="pizza-rain">
+    <img
+      src="/pizza.png"
+      class="slice"
+      *ngFor="let i of [].constructor(10); let idx = index"
+      [style.left.%]="idx * 10"
+    />
+  </div>
+  <mat-card class="intro-card">
+    <mat-card-title>Benvenuti in I am Pizza! 🍕</mat-card-title>
+    <mat-card-content>
+      <p>
+        Ti è mai capitato di fissare il menù, indecisa tra una margherita troppo semplice e una
+        capricciosa che ti giudica? <br />Intanto il cameriere ti guarda con lo sguardo di chi ha
+        altre tremila ordinazioni e zero pazienza. <br />
+        E tu lì, nel panico, a cercare la combinazione perfetta di gusti che non esiste tra le pizze
+        già fatte!
+      </p>
+      <p>
+        Con <span class="ipizza">I am Pizza 🍕</span> <br />tutto questo potrebbe non succedere più!
+        <br />
+        Qui puoi creare la tua pizza personalizzata scegliendo tra una lista di ingredienti
+        disponibili, senza pressioni né occhi giudicanti. <br />Decidi tu quando inviare l’ordine:
+        una volta completata e perfezionata, la tua pizza viene presa in carico dal pizzaiolo.
+        <br />
+        Riceverai una notifica e potrai vedere il tempo stimato per la consegna. <br />Sì, proprio
+        come un’app seria ma con più mozzarella.
+      </p>
+    </mat-card-content>
+  </mat-card>
+</div>

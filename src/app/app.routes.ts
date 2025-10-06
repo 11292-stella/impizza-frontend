@@ -2,9 +2,9 @@ import { Routes } from '@angular/router';
 
 import { Login } from './login/login';
 
+import { Home } from './home/home';
+
 export const routes: Routes = [
-  {
-    path: '',
-    component: Login,
-  },
+  { path: '', component: Home }, // pagina iniziale
+  { path: 'login', component: Login }, // form di login/registrazione
 ];

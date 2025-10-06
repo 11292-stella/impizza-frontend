@@ -1,0 +1,99 @@
+.home-wrapper {
+  height: 100vh;
+  width: 100%;
+  background-color: #688212;
+  background-image: url('/pizzette.png');
+  background-repeat: repeat;
+
+  background-size: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.intro-card {
+  background-color: rgba(253, 17, 17, 0.944);
+  padding: 2rem;
+  max-width: 900px;
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  text-align: center;
+}
+
+.intro-card h1 {
+  font-family: 'Bangers', cursive;
+  font-size: 3rem;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.intro-card p {
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .home-wrapper {
+    padding: 1rem;
+  }
+
+  .intro-card {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+
+  .intro-card h1 {
+    font-size: 2rem;
+    letter-spacing: 0.5px;
+  }
+
+  .intro-card p {
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: bold;
+  }
+}
+.ipizza {
+  color: rgb(255, 252, 252);
+  font-family: 'Bangers', cursive;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.pizza-rain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.slice {
+  position: absolute;
+  top: -100px;
+  width: 60px;
+  animation: fall 6s linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
