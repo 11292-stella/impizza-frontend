@@ -1,10 +1,19 @@
 .login-card {
+  width: 100%;
   max-width: 400px;
-  margin: 40px auto;
-  padding: 20px;
+  min-width: 300px;
+  padding: 2rem;
+  margin: 0 auto;
   background-color: #e80707;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  text-align: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
 }
 
 .pizza-img {
@@ -13,4 +22,19 @@
   display: block;
   margin: 0 auto;
   border-radius: 12px;
+}
+
+mat-card-title {
+  font-family: 'Bangers', cursive;
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+mat-card-subtitle {
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+  color: #fff;
 }

@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { AuthService } from '../services/auth';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -36,7 +36,7 @@ export class Login {
     this.hide = !this.hide;
   }
 
-  constructor(private auth: AuthService) {}
+  constructor(private auth: AuthService, private router: Router) {}
 
   onSubmit() {
     if (this.form.valid) {
@@ -51,6 +51,7 @@ export class Login {
       this.auth.register(payload).subscribe({
         next: (res) => {
           console.log('Registrazione riuscita:', res);
+          this.router.navigate(['/ingredienti']); // 🔥 redirect
         },
         error: (err) => {
           console.error('Errore registrazione:', err);
