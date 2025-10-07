@@ -1,5 +1,17 @@
 <mat-card class="ingredienti-card">
   <h2 class="ipizza">Scegli i tuoi ingredienti 🍕</h2>
-  <p>Benvenuta, ora puoi personalizzare la tua pizza!</p>
-  <!-- Qui metterai la lista di ingredienti -->
+  <p>Spunta quelli che vuoi sulla tua pizza!</p>
+
+  <section class="ingredienti-list">
+    <div *ngFor="let ingrediente of ingredienti; let i = index" class="ingrediente-item">
+      <img [src]="ingrediente.img" [alt]="ingrediente.name" class="ingrediente-img" />
+      <mat-checkbox [checked]="ingrediente.selected" (change)="toggle(i, $event.checked)">
+        {{ ingrediente.name }}
+      </mat-checkbox>
+    </div>
+  </section>
 </mat-card>
+
+<div class="conferma-wrapper" *ngIf="isLoggedIn">
+  <button mat-raised-button color="primary" (click)="creaPizza()">Crea la tua pizza 🍕</button>
+</div>
