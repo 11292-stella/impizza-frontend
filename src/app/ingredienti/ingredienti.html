@@ -1,17 +1,58 @@
-<mat-card class="ingredienti-card">
-  <h2 class="ipizza">Scegli i tuoi ingredienti 🍕</h2>
-  <p>Spunta quelli che vuoi sulla tua pizza!</p>
+<div class="ingredienti-wrapper">
+  <mat-card class="ingredienti-card">
+    <h1 class="ipizza">Scegli i tuoi ingredienti 🍕</h1>
+    <h2>Spunta quelli che vuoi sulla tua pizza!</h2>
 
-  <section class="ingredienti-list">
-    <div *ngFor="let ingrediente of ingredienti; let i = index" class="ingrediente-item">
-      <img [src]="ingrediente.img" [alt]="ingrediente.name" class="ingrediente-img" />
-      <mat-checkbox [checked]="ingrediente.selected" (change)="toggle(i, $event.checked)">
-        {{ ingrediente.name }}
-      </mat-checkbox>
+    <section class="ingredienti-list">
+      <div
+        *ngFor="let ingrediente of ingredienti; let i = index"
+        class="ingrediente-item"
+        [attr.data-fantasma]="ingrediente.name.includes('segreto') ? 'true' : null"
+      >
+        <img [src]="ingrediente.img" [alt]="ingrediente.name" class="ingrediente-img" />
+        <mat-checkbox [checked]="ingrediente.selected" (change)="toggle(i, $event.checked)">
+          {{ ingrediente.name }}
+        </mat-checkbox>
+      </div>
+    </section>
+  </mat-card>
+
+  <div class="conferma-wrapper" *ngIf="isLoggedIn">
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="creaPizza()"
+      [disabled]="isLoading || ordineInviato"
+    >
+      {{ isLoading ? 'Impasto in corso...' : 'Crea la tua pizza 🍕' }}
+    </button>
+  </div>
+
+  <div *ngIf="showSuccess" class="alert-success">
+    🍕 Ordine ricevuto! Il pizzaiolo è già al lavoro...
+  </div>
+
+  <div *ngIf="pizzaInForno && !pizzaConsegnataAlPizzaiolo" class="conferma-wrapper">
+    <button mat-raised-button color="accent" (click)="inviaAlPizzaiolo()">
+      Invia al pizzaiolo 👨‍🍳
+    </button>
+  </div>
+
+  <div *ngIf="pizzaInForno" class="pizza-card">
+    <img src="/ingredienti/Pizza-Kebab.webp" alt="Pizza" class="pizza-img" />
+    <h3>Pizza in arrivo! 🍕</h3>
+    <p><strong>Ingredienti:</strong> {{ ingredientiFinali.join(', ') }}</p>
+
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="progress"></div>
     </div>
-  </section>
-</mat-card>
 
-<div class="conferma-wrapper" *ngIf="isLoggedIn">
-  <button mat-raised-button color="primary" (click)="creaPizza()">Crea la tua pizza 🍕</button>
+    <p *ngIf="progress < 100">Preparazione in corso...</p>
+    <p *ngIf="progress === 100">Pizza consegnata! Buon appetito 😋</p>
+  </div>
+
+  <app-pizzaiolo
+    *ngIf="pizzaConsegnataAlPizzaiolo"
+    [ingredienti]="ingredientiFinali"
+  ></app-pizzaiolo>
 </div>

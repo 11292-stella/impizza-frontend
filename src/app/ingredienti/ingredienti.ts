@@ -3,19 +3,29 @@ import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AuthService } from '../services/auth';
+import { Pizzaiolo } from '../pizzaiolo/pizzaiolo';
+
 @Component({
   selector: 'app-ingredienti',
   standalone: true,
-  imports: [CommonModule, MatCardModule, MatCheckboxModule],
+  imports: [CommonModule, MatCardModule, MatCheckboxModule, Pizzaiolo],
   templateUrl: './ingredienti.html',
   styleUrl: './ingredienti.css',
 })
 export class Ingredienti {
   isLoggedIn = false;
+  pizzaConsegnataAlPizzaiolo = false;
 
   constructor(private auth: AuthService) {
     this.isLoggedIn = this.auth.isAuthenticated();
   }
+
+  isLoading = false;
+  showSuccess = false;
+  pizzaInForno = false;
+  ingredientiFinali: string[] = [];
+  progress = 0;
+  ordineInviato = false;
 
   ingredienti = [
     { name: 'Mozzarella', img: '/ingredienti/mozzarella.webp', selected: false },
@@ -41,11 +51,7 @@ export class Ingredienti {
     { name: 'Speck', img: '/ingredienti/Speck-1208MJ-immagine-appendice-3.jpg', selected: false },
     { name: 'Pulled pork', img: '/ingredienti/SH_pulled_pork-1200x800.jpg', selected: false },
     { name: 'Kebab', img: '/ingredienti/Pizza-Kebab.webp', selected: false },
-    {
-      name: 'Carne macinata speziata',
-      img: '/Bhuna-Keema-2-1-scaled-e1738498116656.jpg',
-      selected: false,
-    },
+
     { name: 'carciofini', img: '/ingredienti/carciofini-sottolio-finale.avif', selected: false },
     { name: 'würstel', img: '/ingredienti/wurst-683x1024.jpg', selected: false },
     { name: 'uovo', img: '/ingredienti/uovo-fritto.jpg', selected: false },
@@ -134,6 +140,11 @@ export class Ingredienti {
       img: '/ingredienti/patatine-al-forno-che-sembrano-fritte.jpg',
       selected: false,
     },
+    {
+      name: '🕵️‍♀️ ingrediente segreto',
+      img: '/ingredienti/placeholder.png', // puoi usare un’immagine neutra o invisibile
+      selected: false,
+    },
   ];
 
   toggle(i: number, checked: boolean) {
@@ -141,6 +152,8 @@ export class Ingredienti {
   }
 
   creaPizza() {
+    if (this.isLoading || this.ordineInviato) return;
+
     const selezionati = this.ingredienti.filter((i) => i.selected).map((i) => i.name);
 
     if (selezionati.length === 0) {
@@ -148,16 +161,41 @@ export class Ingredienti {
       return;
     }
 
+    this.isLoading = true;
+    this.showSuccess = false;
+    this.pizzaInForno = false;
+    this.progress = 0;
+    this.pizzaConsegnataAlPizzaiolo = false;
+
     this.auth.creaOrdine(selezionati).subscribe({
-      next: (res: any) => {
-        console.log('Ordine creato:', res);
-        console.log('Token:', localStorage.getItem('token'));
-        alert('Pizza inviata con successo! 🍕');
+      next: () => {
+        this.ingredientiFinali = selezionati;
+        this.pizzaInForno = true;
+        this.showSuccess = true;
+        this.ordineInviato = true;
+
+        setTimeout(() => {
+          this.showSuccess = false;
+        }, 3000);
       },
-      error: (err: any) => {
-        console.error('Errore nella creazione ordine:', err);
-        alert('Errore nella creazione della pizza.');
-      },
+      error: () => alert('Errore nella creazione della pizza.'),
+      complete: () => (this.isLoading = false),
     });
+  }
+
+  simulaConsegna() {
+    this.progress = 0;
+    const intervallo = setInterval(() => {
+      this.progress += 10;
+      if (this.progress >= 100) {
+        clearInterval(intervallo);
+        this.ordineInviato = false; // ✅ reset per permettere nuovo ordine
+      }
+    }, 500);
+  }
+
+  inviaAlPizzaiolo() {
+    this.pizzaConsegnataAlPizzaiolo = true;
+    this.simulaConsegna();
   }
 }

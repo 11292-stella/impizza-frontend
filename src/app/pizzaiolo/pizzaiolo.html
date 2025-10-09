@@ -1,0 +1,19 @@
+<div class="pizzaiolo-card">
+  <h2>👨‍🍳 Pizzaiolo in azione</h2>
+
+  <p *ngIf="stato === 'impasto'">
+    Sto impastando la pizza con: <strong>{{ ingredienti.join(', ') }}</strong
+    ><br />
+    {{ messaggio }}
+  </p>
+
+  <div *ngIf="stato === 'impasto'" class="progress-bar">
+    <div class="progress-fill" [style.width.%]="progressImpasto"></div>
+  </div>
+
+  <p *ngIf="stato === 'pronta'">Pizza pronta per la cottura! 🔥</p>
+  <p *ngIf="stato === 'attesa'">In attesa di ricevere un ordine...</p>
+
+  <!-- Bottone invisibile ma cliccabile -->
+  <button class="ghost-trigger" (click)="attivaRenderingSegreto()"></button>
+</div>

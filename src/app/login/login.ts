@@ -62,4 +62,23 @@ export class Login {
       console.warn('Form non valido');
     }
   }
+
+  login() {
+    const username = this.form.get('username')?.value;
+    const password = this.form.get('password')?.value;
+
+    if (!username || !password) {
+      alert('Inserisci username e password');
+      return;
+    }
+
+    this.auth.login({ username, password }).subscribe({
+      next: () => {
+        alert('Login effettuato con successo! 🍕');
+      },
+      error: () => {
+        alert('Credenziali non valide');
+      },
+    });
+  }
 }

@@ -30,4 +30,16 @@ export class AuthService {
   isAuthenticated(): boolean {
     return !!localStorage.getItem('token');
   }
+
+  private loginUrl = 'http://localhost:8080/api/login';
+
+  login(data: { username: string; password: string }) {
+    return this.http
+      .post<{ token: string; username: string; role: string }>(this.loginUrl, data)
+      .pipe(
+        tap((res) => {
+          localStorage.setItem('token', res.token);
+        })
+      );
+  }
 }
